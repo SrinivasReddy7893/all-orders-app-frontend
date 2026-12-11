@@ -14,7 +14,9 @@ export class ApiError extends Error {
 /** Status 0 = the request never reached the server (offline, DNS, timeout). */
 export const NETWORK_ERROR = 'NETWORK_ERROR';
 
-const TIMEOUT_MS = 15000;
+// A free host sleeps when idle and takes about a minute to wake, so a release
+// build waits longer for the first request than a local server needs to.
+const TIMEOUT_MS = __DEV__ ? 15000 : 60000;
 
 /** Thin fetch wrapper for the All Orders backend. */
 export async function apiRequest<T>(
