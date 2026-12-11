@@ -9,7 +9,9 @@ const DEV_API_URL = Platform.select({
   default: 'http://localhost:4000',
 });
 
-const API_ORIGIN = __DEV__ ? DEV_API_URL : 'https://api.example.com'; // TODO: production URL
+const PROD_API_URL = 'https://all-orders-api.onrender.com';
+
+const API_ORIGIN = __DEV__ ? DEV_API_URL : PROD_API_URL;
 
 export const config = {
   apiBaseUrl: `${API_ORIGIN}/api/v1`,
